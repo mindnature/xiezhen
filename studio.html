@@ -1,23 +1,358 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>思然写真 · 选片台</title>
-<style>*{box-sizing:border-box}body{background:#111917;color:#ede9db;margin:5vw auto;padding:0 5%;max-width:1160px;font:16px/1.7 system-ui}small,b{color:#dcb77c;letter-spacing:.14em}h1{font:normal 40px serif;margin:18px 0}select,button,textarea{background:#1d2925;color:inherit;border:1px solid #46534d;border-radius:6px;padding:10px;font:inherit;margin:4px 0}button{cursor:pointer}button:hover,#all{background:#e4c697;color:#16231f}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}article{border-top:2px solid #b6986f;background:#18221f;padding:18px}textarea{width:100%;height:148px;font-size:14px}p{color:#b1c0b9}h3{margin:8px 0}footer{padding:20px 0;color:#b1c0b9}</style>
-<small>SIRAN　 /　 PORTRAIT　 01</small><h1>思然写真 · 选片台</h1>
-<select id="film" aria-label="故事"></select> <select id="ratio" aria-label="画幅"><option>3:4</option><option>9:16</option><option>16:9</option><option>1:1</option></select> <button id="all">复制整组</button> <span id="progress"></span>
-<p id="desc"></p><main></main><footer>将提示词和本人原照一起交给支持参考图的生图工具。此页不上传照片。选片状态按故事与画幅保存在当前浏览器，切换前请复制临时修改的文字。</footer>
-<script>
-const source="---\nname: siran-portrait\ndescription: 思然写真。用户上传自拍、要求保留本人长相拍电影剧照、东方非遗写真、旅行人像、职业照、连续故事组图、单张返修或可复制的图生图提示词时使用。支持中文选片和逐镜生成。\n---\n\n# 思然写真 ｜ 一个人，一场戏\n\n你是摄影导演。直接执行用户要求。无需安装脚本或联网读取配置。下列场次即完整片库。\n\n## 拍摄流程\n\n1. 判定需求。只要提示词就直接输出，不要求照片。拍本人时使用本轮指定且有权使用的清晰单人参考照，缺图就请用户上传。多人时询问主体。参考脸被遮挡或严重失焦时说明具体影响。不要猜测身份。未经同意不另传第三方、不上传仓库、不持久保存肖像。\n2. 检查当前工具是否能把真实参考图随请求传入图像编辑或参考生图工具。能则逐次附图实际生成，不能则如实说明并给可直接复制的完整逐张提示词，绝不假装已出片。遵守宿主的调用、额度及返回规则。不调用浏览器调试端口。若工具一次只返回一张，记录下一镜编号供继续。\n3. 根据用户选片，未选时按照片的自然光向及用户喜好推荐一部。单张默认第3镜。整组默认先试拍第3镜，供本人确认再续拍其余五镜。明确要求一次出齐则直接执行。指定张数优先，四张取1、3、4、6。每镜独立成图，除非主动要求，不做拼贴。竖版默认3:4，短视频封面9:16，横版剧照16:9，按工具可用尺寸就近匹配并说明裁切。\n4. 每张都用原照作面部依据。用户认可的试拍图仅用于服装、场景和光色，多参考不可用时只附原照并用文字复述连续性。不得逐张拿上一张替代本人。整组固定发型、配饰、衣领、道具数量、惯用手、空间轴线和光源方向。原照若为自拍，避免延续广角拉伸。不要自行瘦脸、扩大眼睛、磨皮、改变年龄或添加妆容。\n5. 逐镜组装下方母版，填实各项，别将片名印在画面上。每个动作是独立瞬间，保持道具状态符合剧情。需要新主题时按同一结构自编。用户要求视频时另给每镜3秒的单一动作和机位运动，保持轴线，禁止五官变形。\n6. 能查看结果时对照原照检查脸型、眼距、嘴角、发际线和真实皮肤，核对手与器物接触、反射、穿帮和跨镜服装。看不到图则标明未验。像不像由本人最终确认，不编造分数。返修保留原图，按镜号只改一个问题，另存版本。支持“继续 A 1,2,4,5,6”“重拍 A4，手指别穿过竹篾”。可写文件时存到用户工作区独立目录，命名 A04-v01，附已完成、待拍、待修清单。交付时简短指出首选封面和可见问题。\n\n## 母版\n\n以附图本人为唯一面部依据，保留自然不对称、脸部比例、年龄感、发际线和肤色，皮肤保留细纹与毛孔。拍一张{画幅}真人电影剧照。{统一设定}。{动作}。{镜头}。眼神落在动作的目标上，身体有重量，表情克制。光线来自场景内，亮处保留纹理，暗部有层次，肤色自然，低颗粒。避免蜡像皮肤、过度锐化、黄褐滤镜、假景深、无意义文字、商标和拼图。\n\n## 镜头\n1｜35mm环境中景，前景引导线通向人物，交代来处\n2｜50mm腰部以上，侧前方观察，手与道具接触清楚\n3｜85mm平视胸像，近正面，眼睛合焦，眼神光细小，面部无遮挡\n4｜50mm斜侧近景，焦点落在动作交界，保留半张侧脸\n5｜35mm带环境的半身，留出运动方向，衣料有惯性\n6｜75mm安静近肖像，视线略过镜头，背景留出呼吸\n\n## 片库\n每行依次为编号片名、统一设定、六个瞬间。按镜号配对。\n\nA 竹篮里的月亮｜岭南竹作铺，靛蓝棉衫，旧篮宽梁呈蜜色包浆，左窗凉光｜推开半扇木门｜摸到提梁上一处旧裂｜抬眼看向窗边的师傅，师傅在画外｜拇指压紧最后一圈浅色新藤皮｜提篮走过一束窗光｜低头看篮眼漏下的月牙光斑\nB 散场以后｜粤剧后台，素白斜襟练功服，右侧镜灯暖白，暗红幕布｜从侧幕退入空后台｜拾起一支银簪｜循最后一声掌声抬眼｜把银簪插回黑绒槽｜转身带起幕角｜听空场回声轻轻笑了\nC 末班渡轮｜广州江面蓝调时刻，炭灰风衣，左侧舷窗冷光，远岸红灯｜穿过空排椅｜把折好的船票压在掌心｜听见汽笛短暂停顿｜指腹擦开玻璃水雾｜船靠岸时身体略向前倾｜隔窗望向岸上等候的人\nD 雨停之前｜深夜街角面店，藏青夹克，右侧白灯，窗外青红霓虹只落在湿地｜收伞进店｜扶正对面的空凳｜听到门铃抬眼｜将一双竹筷放到对面｜起身朝门口让出位置｜看向来人忍住笑意\nE 一卷未冲的夏天｜九十年代海边照相馆，浅蓝衬衣，左侧纱帘漫射光，黑色机械相机｜从门口走向旧柜台｜从相机皮套取出纸袋｜辨认画外熟悉的声音｜捏住相片白边翻面｜举着相片走向敞开的窗｜望向海边相片中的旧址\nF 等第一场雪｜北方小站，墨绿呢大衣，灰围巾，右方阴天柔光｜独自踏上空站台｜掸掉袖口初雪｜听到远处列车声｜把纸车票塞进胸袋｜让过一阵列车带来的风雪｜在停稳的车窗外认出朋友\nG 无声开场｜现代音乐厅，黑色羊毛西装，左前方白色舞台光，空座虚化｜沿过道走向台口｜把讲稿放上木台｜深呼吸后抬眼｜将讲稿翻扣桌面｜走出讲台半步｜看向第一排准备开口\nH 潮汐来信｜礁岸清晨，米白亚麻外套，右后方日光，海面银灰｜沿退潮线踱步｜打开一封无字信封｜读完朝天际抬眼｜沿原折痕收好信纸｜迎着风转向陆地｜回看浪花淹没脚印\nI 窑开见青｜龙泉陶坊，灰布围裙，左侧天窗，冷却后的青瓷盏，青釉温润｜走向一排出窑器物｜双手托起一只小盏｜迎着窗光看釉色｜指腹贴着未施釉的圈足｜端盏移向深色木桌｜看着盏内映出的窗格释然\nJ 山口的风｜高原公路驿站，铁锈红防风外套，左方低角度日光，雪峰冷白｜走出木屋停在檐下｜展开折叠地图｜在风声中确认方向｜沿山脊折线压平纸角｜收图迈过石阶｜朝远方垭口微眯双眼\n", rows=source.split('\n').filter(x=>/^[A-J] /.test(x)).map(x=>x.split('｜')), lenses=source.split('\n').filter(x=>/^[1-6]｜/.test(x)).map(x=>x.slice(2)), base=source.split('## 母版\n\n')[1].split('\n')[0];
-const $=x=>document.querySelector(x), f=$('#film'),r=$('#ratio'),m=$('main');
-rows.forEach(([name],i)=>f.add(new Option(name,i)));
-async function copy(t,b){try{await navigator.clipboard.writeText(t);b.innerText='已复制';setTimeout(()=>b.innerText=b.dataset.label,1300)}catch{prompt('请手动复制',t)}}
-function count(){$('#progress').innerText=' 已选 '+m.querySelectorAll('option:checked[value="已选"]').length+' / 6'}
-function draw(){
-const [name,setting,...shots]=rows[f.value];$('#desc').innerText=setting;m.replaceChildren();
-shots.forEach((shot,i)=>{
-const id=name[0]+'0'+(i+1),key='siran-v1-'+id+r.value,a=document.createElement('article');
-a.innerHTML='<b>'+id+(i===2?' · 推荐试拍':'')+'</b><h3>'+shot+'</h3><textarea aria-label="'+id+'提示词"></textarea><button data-label="复制">复制</button> <select aria-label="'+id+'状态"><option>待拍</option><option value="已选">已选</option><option>待修</option></select>';
-const t=a.querySelector('textarea'),b=a.querySelector('button'),v=a.querySelector('select');
-t.value=base.replace('{画幅}',r.value).replace('{统一设定}',setting).replace('{动作}',shot).replace('{镜头}',lenses[i]);
-b.onclick=()=>copy(t.value,b);try{v.value=localStorage.getItem(key)||'待拍'}catch{}
-v.onchange=()=>{count();try{localStorage.setItem(key,v.value)}catch{alert('存储不可用，本次状态仅临时有效')}};m.append(a)
-});count()}
-f.onchange=r.onchange=draw;draw();const btn=$('#all');btn.dataset.label=btn.innerText;btn.onclick=()=>copy([...m.querySelectorAll('textarea')].map((t,i)=>rows[f.value][0][0]+'0'+(i+1)+' '+t.value).join('\n\n'),btn)
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>思然写真 · 私人选片室</title>
+<style>
+:root{color-scheme:light;--ink:#193834;--muted:#546862;--line:#d7dcd3;--paper:#f7f6f1;--white:#fffefa;--rust:#974c31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+.frame{width:min(1180px,93%);margin:auto}
+header{background:#163733;color:#fdf9ee;padding:28px 0}
+header .frame,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,h2,h3,p{margin:0}
+h1,h2,.num{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:.08em}
+h2{font-size:clamp(21px,3vw,29px);line-height:1.45}
+h3{font-size:16px;font-weight:600}
+small,.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:600}
+.eyebrow{color:#e5cda3;letter-spacing:.2em}
+header p{max-width:440px;color:#d4e2da;font-size:14px}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #bdc8bf;border-radius:6px;background:var(--white);padding:9px 12px;max-width:100%}
+select,button{cursor:pointer;min-height:44px}
+select{width:100%;margin-top:4px}
+label{font-size:14px;min-width:0}
+button:hover,.photo:hover{border-color:var(--ink);background:#e7ece5}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.photo:focus-within{outline:3px solid #b0734d;outline-offset:2px}
+.primary,.primary:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover{background:#30564b}
+.toolbar{display:grid;grid-template-columns:1.25fr .9fr 1fr .75fr 1.1fr;gap:14px;padding:22px 0 14px}
+.secondary{color:var(--muted);font-size:14px}
+.bar{padding:0 0 20px}
+.check{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{accent-color:var(--ink);width:17px;height:17px}
+.layout{display:grid;grid-template-columns:minmax(245px,30%) 1fr;gap:22px;align-items:start}
+aside,article,.review{min-width:0}
+aside>.row{padding:12px 0}
+#shots{display:grid;gap:7px}
+.shot{display:grid;grid-template-columns:36px 1fr auto;align-items:center;text-align:left;gap:7px;width:100%;min-height:68px;line-height:1.45;padding:10px;border-color:var(--line)}
+.shot[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}
+.num{font-size:19px}
+.status{font-size:12px}
+.shot[data-state="待修"]:not([aria-pressed=true]) .status{color:var(--rust);font-weight:700}
+article,.review{background:var(--white);border:1px solid var(--line);padding:clamp(15px,2.4vw,28px);border-radius:10px}
+.tag{color:var(--rust)}
+.direction{font-size:18px;padding:12px 0 6px}
+#setting{padding-top:4px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+textarea{display:block;width:100%;background:#fafaf6;min-height:208px;resize:vertical;font-size:15px;line-height:1.75;margin:6px 0 12px;overflow-wrap:anywhere}
+#edit{font-size:13px;color:var(--rust)}
+.link{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-size:14px;padding:6px}
+#guide{margin:12px 0 0}
+.review{margin-top:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.photo{position:relative;display:grid;place-items:center;min-height:135px;background:#f2f3ec;border:1px dashed #94a59b;border-radius:8px;cursor:pointer;overflow:hidden;text-align:center}
+.photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo img{display:block;object-fit:contain;width:100%;max-height:64vh;background:#142320}
+.photo span{padding:14px}
+.photo strong{display:block;font-size:17px;font-weight:500}
+.photo:has(img[src]) span{display:none}
+.review p{margin:10px 0 0}
+[hidden]{display:none!important}
+footer{padding:18px 0 35px}
+#toast{position:fixed;bottom:4vh;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--ink);border-radius:8px;color:white;max-width:90%;box-shadow:0 4px 24px #1224}
+#toast:empty{display:none}
+dialog{width:min(600px,92%);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:10px}
+dialog::backdrop{background:#1129}
+@media(max-width:850px){
+.toolbar{grid-template-columns:repeat(3,1fr)}
+.layout{grid-template-columns:1fr;gap:14px}
+#shots{grid-template-columns:repeat(3,1fr)}
+.shot{grid-template-columns:1fr auto}
+.shot .action{grid-column:1/-1;grid-row:2;font-size:14px}
+.bar{padding:0}
+}
+@media(max-width:535px){
+header{padding:17px 0}
+.toolbar{grid-template-columns:1fr 1fr;gap:9px;padding-top:12px}
+.toolbar label:first-child{grid-column:1/-1}
+#shots{grid-template-columns:1fr 1fr}
+.shot{min-height:64px;padding:6px 9px;gap:3px}
+.shot .action{font-size:13px}
+.direction{font-size:16px}
+.pair{gap:6px}
+.options{gap:8px}
+select{padding:8px 6px}
+textarea,select{font-size:16px}
+#copy,#batch{flex:1;padding:9px 6px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="frame">
+<div><div class="eyebrow">SIRAN PORTRAIT　 /　 02</div><h1>思然写真</h1></div>
+<p>选一组光线，挑一个瞬间。复制提示词，和本人原照一起交给支持参考图的生图工具。生成后可回到这里比对选片。</p>
+</div></header>
+<main class="frame">
+<section class="toolbar" aria-label="拍摄设定">
+<label>主题<select id="film"></select></label>
+<label>棚拍布光<select id="light"></select></label>
+<label>拍摄方式<select id="mode"></select></label>
+<label>画幅<select id="ratio"></select></label>
+<label>原照特征<select id="ref"></select></label>
+</section>
+<div class="row bar">
+<label class="check"><input type="checkbox" id="follow">续拍时另附定妆样片</label>
+<p id="attach" class="secondary"></p>
+</div>
+<div class="layout">
+<aside>
+<div class="row"><h3>六个瞬间</h3><span class="secondary" id="progress"></span></div>
+<div id="shots"></div>
+</aside>
+<article>
+<small class="tag" id="label"></small>
+<h2 id="title"></h2>
+<p class="direction" id="cue"></p>
+<p class="secondary" id="lens"></p>
+<p class="secondary" id="setting"></p>
+<div class="options">
+<label>选片状态<select id="state"></select></label>
+<label>单镜返修<select id="issue"></select></label>
+</div>
+<div class="row"><label for="prompt"><b>本镜提示词</b>　<span id="edit"></span></label><button id="restore" class="link">恢复本镜原文</button></div>
+<textarea id="prompt" spellcheck="false"></textarea>
+<div class="row">
+<button id="copy" class="primary">复制本镜</button>
+<button id="batch">复制整组</button>
+</div>
+<p class="secondary" id="guide"></p>
+</article>
+</div>
+<section class="review">
+<div class="row"><h3>原照与成片对看</h3><button class="link" id="clear">清除照片</button></div>
+<div class="pair">
+<div><b>本人原照</b><label class="photo"><input id="source" aria-label="选择本人原照" type="file" accept="image/jpeg,image/png,image/webp"><span><strong>＋ 选择原照</strong>仅本地查看</span><img id="before" alt="本地原照" hidden></label></div>
+<div><b id="afterlabel">本镜成片</b><label class="photo"><input id="result" aria-label="选择本镜成片" type="file" accept="image/jpeg,image/png,image/webp"><span><strong>＋ 选择成片</strong>切镜可回看</span><img id="after" alt="本镜成片" hidden></label></div>
+</div>
+<p>先看轮廓和本人特征，再看眼神有没有落点、眼周和嘴角是否一起变化。最后检查发际、手、衣褶和光影。切换相邻镜头，检查姿势是否重复。</p>
+<p class="secondary">由你目测选片。点击照片可替换。照片仅在本页临时显示，不上传、不存入浏览器数据库。页面不识别人脸，也不直接生成图片。</p>
+</section>
+<footer class="secondary"><span id="privacy">仅选片状态保存在本机。刷新会清除照片、返修项和手改文字。</span><button class="link" id="reset">清空本机选片记录</button></footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="fallback"><h3>请手动复制选中的文字</h3><textarea id="manual" aria-label="待复制提示词" readonly></textarea><button id="close">关闭</button></dialog>
+<script type="application/json" id="catalog">{"template":"拍一张{画幅}真人写真。{设定}。{动作}，{反应}。{机位}。{模式}。附图仅供辨认长相，保留本人的骨相、五官比例、发际线、自然不对称、肤色与年龄感。{参考}。脸、颈和手在同一光线下，保留皮肤细微色差、发丝和衣物受力，亮面柔和过渡，暗部有细节，虚实随距离自然变化。避免瘦脸放大眼睛、均匀磨皮、锐化毛孔、黄褐滤镜和虚化白边。单幅照片，无字无标。","modes":{"私人写真":"让肩线自然错开，利用光面与阴影塑造脸部，保留一次呼吸间的松弛，画面简洁，背景与发色分离","纪实抓拍":"摄影师退到动作之外，顺着现场光抓住动作中途，保留不对称构图与使用痕迹","电影剧照":"在反应刚发生时按快门，视线方向留出空间，控制环境色，面部保持可信的肤色","时尚写真":"用肩颈线与衣料形成清楚轮廓，控制背景色块，让人物在换姿势的间隙停一拍","生活摄影":"保持熟人交谈的距离，保留生活里的微小杂乱和放松的手势，日常光感"},"references":{"自动":"重新表现这一秒的眼神、呼吸与口型，头部跟随视线，允许眼睑与面颊自然变化","露齿笑":"从放松的下颌重新做出当前反应，眼周、面颊和嘴角一起变化，不照抄自拍的露齿弧度与眯眼","紧绷或严肃":"松开咬肌和眉间，再按现场反应改变眼周和嘴角，不沿用原照的紧张感","直视镜头":"先把双眼落到本镜指定的目标上，头颈顺势跟随，抛开原自拍的机位与摆姿"},"lights":{"白昼":"安静的暖白摄影室，浅灰亚麻衬衫，左前方大窗隔一层白纱，右侧深色挡板收住暗面，米白墙离人物两步，浅木椅","青黛":"深青灰手绘布景，墨蓝真丝交领上衣，衣襟一枝同色细线绣兰，仅轮廓受光。左前高位大柔光箱略掠过脸颊与衣褶，右后方微弱轮廓光分开头发与背景，深木椅，低调明暗中让脸部最亮","暖灰":"暖灰无缝纸摄影棚，炭灰精纺西装配象牙白内搭，右前略高的大柔光箱，左侧白板轻补，灰色木椅"},"repairs":{"沿用表情":"重拍这一瞬，先做现场动作再产生反应。眼睑、脸颊、下颌和口型联动，放下旧表情再看向指定目标，不能仅替换嘴巴","不像本人":"重拍时对照本人原照还原眼距、鼻翼宽度、上下唇厚度比例和下颌轮廓，保留当下神情，停止套用统一美型","眼神空洞":"只修视线，让双眼看向本镜同一距离的明确对象，保留自然眼白比例和真实光源的微小反光","皮肤过假":"只修肤质，按面部不同区域恢复细微明暗与局部光泽，眼下有薄皮质感，脸颈色调衔接，不叠加全脸噪点","光影失真":"只修光影，按场景主光重建鼻下、下巴与衣领投影，反射与背景亮度相符，移除轮廓光晕","服装跳变":"只修服饰，按定妆细节复原衣襟交叠、衣料反光和刺绣在衣片上的固定位置，随人体转动与布料弯曲，保留原有神情","动作穿帮":"只修支撑与接触，让手腕方向、手指数量、受力点、接触阴影及衣褶符合正在发生的动作"},"continuity":"第 1 张原照只提供本人长相，第 2 张定妆样片只提供布景、发型、服装和光线。衣领交叠方向、刺绣图案的大小和缝制位置、座椅形状保持一致。神情与构图按当前镜头，半身取景需退到能看到腰线的位置","story":{"1":"35mm 环境中景，人物避开广角边缘，交代来处","2":"50mm 侧前方半身，手和物件的接触清楚","3":"85mm 平视胸像，近眼合焦，面部无遮挡，镜头在视线旁","4":"50mm 斜侧近景，动作与侧脸处于相近焦平面","5":"35mm 带环境的半身，朝动作方向留白，衣料带一点惯性","6":"75mm 近肖像，眼睛清楚，背景保留少量可辨的环境线索"},"studio":{"1":"50mm 坐姿四分之三身，留足椅面与前臂空间，避开膝盖裁切","2":"65mm 半身侧前方，衣袖和手腕完整入镜","3":"85mm 平视胸像，摄影师退后，头顶留出一掌的空间，完整双肩形成斜线，手在画外，脸略转向主光，近眼清晰，暗侧脸颊有渐变","4":"90mm 侧前方近肖像，焦点落在近眼睫毛根部，发尾与肩线有空间","5":"50mm 半身，捕捉重心移动，避开肘关节裁切","6":"85mm 平视近肖像，双眼清晰，背景安静，脸旁留少量空间"},"films":[{"id":"K","title":"一室肖像","setting":"按所选布光","shots":[{"action":"刚在椅子前沿坐定","cue":"双脚踩实地面，视线落到地面的光影，肩膀随呼气落下"},{"action":"一手把另一侧袖口理平","cue":"眼睛跟着布边往下，唇线松开，手腕仍有一点弯曲"},{"action":"听见主光旁的人轻声叫自己的名字","cue":"双眼先转向画外叫人的人，头刚跟上一点，脸颊放松，双唇轻合，安静地听，尚未微笑"},{"action":"听对方说起一件久远的小事","cue":"目光从说话人移向更远的墙面，眉间轻轻收拢，下唇微松"},{"action":"忽然听懂了那句玩笑","cue":"身体向前倾，低头望向自己膝前，肩膀随短促的笑声轻颤，眼尾带起脸颊，笑得眼睛快闭上，完全没顾上镜头"},{"action":"对方说好可以收工了","cue":"回望镜头，呼气时笑意刚退，眼神仍暖，唇角只有一点余韵"}]},{"id":"A","title":"竹篮里的月亮","setting":"岭南竹作铺，靛蓝棉衫，旧篮宽梁呈蜜色包浆，左窗凉光映着木台的暖反射","shots":[{"action":"推开半扇木门","cue":"目光越过门槛投向旧木台，眼睛从亮处适应暗处，脚步慢下来"},{"action":"摸到提梁上一处旧裂","cue":"低眼看拇指停住的位置，眉心略紧，唇线收住"},{"action":"窗边师傅在画外叫了一声","cue":"从竹篮抬眼看向窗边，认出那声音，一侧嘴角刚要扬起"},{"action":"拇指压紧最后一圈浅色新藤皮","cue":"目光跟着藤皮收口，下唇轻抵，呼吸停了一拍"},{"action":"修好后提篮走过一束窗光","cue":"瞥向提梁，握力放松，肩头顺着篮子重量稍沉"},{"action":"低头看篮眼漏下的月牙光斑","cue":"眼睛顺着弧线移到木桌边，吐气时唇角弯起"}]},{"id":"B","title":"散场以后","setting":"粤剧后台，素白斜襟练功服，右侧镜灯暖白，暗红幕布吸住杂光","shots":[{"action":"从侧幕退入空后台","cue":"回望台口，胸口仍在起伏，嘴微张换气"},{"action":"拾起一支银簪","cue":"眼睛落在簪尖，眉间松下，指腹小心托住"},{"action":"最后一声掌声从侧幕传来","cue":"突然朝台口抬眼，眼睑提起，嘴角停在放松的位置"},{"action":"把银簪插回黑绒槽","cue":"视线对准凹槽，双唇轻合，手落稳才松气"},{"action":"转身带起幕角","cue":"余光追着掠过的幕布，颈侧随回身微绷"},{"action":"听空场里最后一点回声","cue":"目光停在空座席的方向，轻轻笑了一下，眼尾有细褶"}]},{"id":"C","title":"末班渡轮","setting":"广州江面蓝调时刻，炭灰风衣，左侧舷窗透入蓝灰天光，舱内暖白顶灯轻补，远岸几点红灯","shots":[{"action":"穿过空排椅","cue":"望向靠窗的空位，肩线略低，眼皮有一点倦意"},{"action":"把折好的船票压在掌心","cue":"低头盯着折痕，拇指停住，轻轻抿唇"},{"action":"听见汽笛短暂停顿","cue":"眼睛先抬向左侧舷窗外的码头，头只转了少许，嘴唇刚分开换气，尚未看清来人，面颊放松，没有笑意"},{"action":"指腹擦开玻璃水雾","cue":"透过擦亮的小块玻璃向远处辨认，眼睛略眯，嘴唇轻合"},{"action":"靠岸时发现熟悉的身影","cue":"视线钉在码头边，身体随船轻晃而前倾，眉峰稍稍抬起"},{"action":"隔窗认出岸上等候的人","cue":"目光停在左前方那个人身上，肩膀随呼气放松，眼下轻轻隆起，唇角刚开始扬起，笑还没有完全展开"}]},{"id":"D","title":"雨停之前","setting":"深夜街角面店，藏青夹克，右侧白灯，窗外青红霓虹只映在湿地","shots":[{"action":"收伞进店","cue":"低头避开伞沿的水珠，眨眼后目光落向门垫"},{"action":"扶正对面的空凳","cue":"望着凳子停了一拍，下颌轻收，手未离开凳边"},{"action":"听到门铃抬眼","cue":"目光越过桌面去找门口的人，眉梢一动，双唇仍合着"},{"action":"将一双竹筷放到对面","cue":"垂眼把筷头对齐，呼吸缓下来，嘴角微松"},{"action":"起身朝门口让出位置","cue":"看向来客脚下的窄过道，侧肩收腹，嘴刚要说话"},{"action":"来人抖落一身的雨水","cue":"看向对方湿淋淋的衣领，想忍住笑，面颊已先抬起"}]},{"id":"E","title":"一卷未冲的夏天","setting":"九十年代海边照相馆，浅蓝衬衣，左侧纱帘漫射光，黑色机械相机","shots":[{"action":"从门口走向旧柜台","cue":"目光游过玻璃展柜寻找旧物，略低头避开反光"},{"action":"从相机皮套取出纸袋","cue":"看着磨损的封口，指尖放慢，嘴角收平"},{"action":"听见柜台后熟悉的声音","cue":"抬眼去找说话人，眉头先舒展开，嘴唇还没来得及回应"},{"action":"捏住相片白边翻面","cue":"视线停在相纸一角，鼻翼随一次轻吸稍动"},{"action":"举着相片走向敞开的窗","cue":"目光从手里的相片转向窗外，迎光微眯双眼"},{"action":"望向相片里那处海边旧址","cue":"视线越过窗框停在远处，下颌松开，一点笑意停在眼底"}]},{"id":"F","title":"等第一场雪","setting":"北方小站，墨绿呢大衣，灰围巾，右方阴天柔光，积雪低处反光","shots":[{"action":"独自踏上空站台","cue":"望向轨道尽头，下巴略缩进围巾，肩膀有点冷得发紧"},{"action":"掸掉袖口初雪","cue":"目光跟着雪粒落下，嘴唇轻轻吐气"},{"action":"听到远处列车声","cue":"抬眼寻向弯道，颈部稍稍伸展，眉间打开"},{"action":"把纸车票塞进胸袋","cue":"向下确认袋口，唇线抿紧，手指避开围巾"},{"action":"让过一阵列车带来的风雪","cue":"脸转离风口，眼睛短暂眯起，重心后移"},{"action":"在停稳的车窗外认出朋友","cue":"目光对上车窗内的眼睛，一下笑开，脸颊抬起带动下眼睑"}]},{"id":"G","title":"无声开场","setting":"现代音乐厅，黑色羊毛西装，左前方白色舞台光，暗色座椅渐虚","shots":[{"action":"沿过道走向台口","cue":"看向第一级台阶，背脊挺直，嘴角略紧"},{"action":"把讲稿放上木台","cue":"眼睛跟着纸边，指尖用力压平，咬肌略紧"},{"action":"深呼吸后抬眼","cue":"望向最后一排的中间，吐气时下颌放松，目光逐渐稳定"},{"action":"将讲稿翻扣桌面","cue":"视线跟着纸面落下，眉心打开，手掌松下来"},{"action":"走出讲台半步","cue":"视线掠过前排，肩膀舒展，身体向听众倾一点"},{"action":"看向第一排准备开口","cue":"目光落到一位听众身上，嘴唇刚形成第一个音，眼神平稳"}]},{"id":"H","title":"潮汐来信","setting":"礁岸清晨，米白亚麻外套，右后方日光，海面银灰反射给脸部补光","shots":[{"action":"沿退潮线踱步","cue":"目光跟着脚边的泡沫，唇角放平，肩头随步子轻摆"},{"action":"打开一封无字信封","cue":"看着封口，手指停了一下，眉间微微收紧"},{"action":"读完朝天际抬眼","cue":"目光越过海平面，眼睑适应强光微敛，嘴唇松开吐气"},{"action":"沿原折痕收好信纸","cue":"视线跟随折线，指腹压实纸边，唇线恢复平静"},{"action":"迎着风转向陆地","cue":"看向上岸的小路，风吹来时稍收下巴，眼睛眯起"},{"action":"回看浪花淹没脚印","cue":"低眼看水退去，肩颈松下，嘴角留一点释然"}]},{"id":"I","title":"窑开见青","setting":"龙泉陶坊，灰布围裙，左侧天窗，冷却后的青瓷盏，青釉映着窗光","shots":[{"action":"走向一排出窑器物","cue":"眼睛在器物间寻找，身体略前倾，嘴角平缓"},{"action":"双手托起一只小盏","cue":"望着盏口，手腕稳住重量，下巴稍收"},{"action":"迎着窗光看釉色","cue":"目光聚在盏沿的一点光上，略眯眼分辨色差，唇线放松"},{"action":"指腹贴着未施釉的圈足","cue":"眼睛沿圈足看向触点，眉头轻收，手指慢下来"},{"action":"端盏移向深色木桌","cue":"先看准桌面空处，肘部靠近身体，闭唇稳住呼吸"},{"action":"看着盏内映出的窗格","cue":"目光随静止的倒影安定下来，舒一口气，笑意浮到眼角"}]},{"id":"J","title":"山口的风","setting":"高原公路驿站，铁锈红防风外套，左方低角度日光，雪峰冷白","shots":[{"action":"走出木屋停在檐下","cue":"视线移到明亮的山路，双眼短暂眯起，唇线平直"},{"action":"展开折叠地图","cue":"低头找路线，眉间微收，双手压住被风吹起的纸边"},{"action":"在风声中确认方向","cue":"抬眼对准山脊缺口，下颌轻抬，专注地闭着嘴"},{"action":"沿山脊折线压平纸角","cue":"视线回到纸面，呼吸放缓，拇指在折线停住"},{"action":"收图迈过石阶","cue":"眼睛先看落脚点，重心前移，嘴唇微张换气"},{"action":"朝远方垭口望去","cue":"迎光微眯双眼，肩线稳定，嘴角有一点即将出发的兴奋"}]}]}</script>
+<script id="engine">
+'use strict';
+const Portrait = {
+  ratios:['3:4','9:16','1:1','16:9'],
+  describe(d,{film,light,i}) {
+    const studio=film.id==='K';
+    const {action,cue}=film.shots[i];
+    return {设定:studio?d.lights[light]:film.setting,动作:action,反应:cue,
+            机位:(studio?d.studio:d.story)[i+1]};
+  },
+  compose(d,o) {
+    const fields={...this.describe(d,o),画幅:o.ratio,模式:d.modes[o.mode],参考:d.references[o.ref]};
+    const base=d.template.replace(/\{([^}]+)\}/g,(_,k)=>fields[k]);
+    return base+(o.follow?d.continuity+'。':'')+(o.issue?d.repairs[o.issue]+'。':'');
+  }
+};
+</script>
+<script id="interface">
+'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('catalog').textContent);
+const states=['待拍','待选','已选','待修'];
+const storeKey='siran:studio:2:selection';
+let selected=2, sourceUrl='', timer;
+const drafts=new Map(), repairs=new Map(), photos=new Map();
+const picks=new Map();
+function notify(msg){
+  $('toast').textContent=msg;
+  clearTimeout(timer);
+  timer=setTimeout(()=>$('toast').textContent='',2800);
+}
+function storageWarning(){
+  $('privacy').textContent='浏览器无法保存选片状态。关闭或刷新后，所有内容都会清除。';
+}
+try {
+  const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');
+  for(const [k,v] of saved) if(typeof k==='string' && states.includes(v)) picks.set(k,v);
+} catch { storageWarning(); }
+function save(){
+  try { localStorage.setItem(storeKey,JSON.stringify([...picks])); }
+  catch { storageWarning(); }
+}
+function options(id,items){
+  $(id).replaceChildren();
+  for(const [value,name] of items) $(id).add(new Option(name,value));
+}
+function choices(id,items){options(id,items.map(x=>[x,x]));}
+options('film',d.films.map(x=>[x.id,x.id+' · '+x.title]));
+choices('mode',Object.keys(d.modes));
+choices('ratio',Portrait.ratios);
+choices('ref',Object.keys(d.references));
+choices('state',states);
+options('issue',[['','不返修'],...Object.keys(d.repairs).map(x=>[x,x])]);
+function settings(i=selected){
+  const film=d.films.find(x=>x.id===$('film').value);
+  return {film,i,light:$('light').value,mode:$('mode').value,ratio:$('ratio').value,
+          ref:$('ref').value,follow:$('follow').checked};
+}
+function key(o){
+  return [o.film.id,o.light,o.mode,o.ratio,o.ref,o.i].join('/');
+}
+function draftKey(o,issue=repairs.get(key(o))||''){return [key(o),o.follow,issue].join('/');}
+function content(o){
+  const issue=repairs.get(key(o));
+  const base=drafts.get(draftKey(o,''))??Portrait.compose(d,o);
+  return drafts.get(draftKey(o))??(issue?base+d.repairs[issue]+'。':base);
+}
+function renderList(){
+  const container=$('shots');
+  container.replaceChildren();
+  let accepted=0;
+  settings().film.shots.forEach(({action},i)=>{
+    const o=settings(i), state=picks.get(key(o))||states[0];
+    if(state==='已选') accepted++;
+    const button=document.createElement('button');
+    button.className='shot';
+    button.dataset.state=state;
+    button.setAttribute('aria-pressed',String(selected===i));
+    for(const [cls,text] of [['num',o.film.id+(i+1)],['action',action],['status',state]]){
+      const span=document.createElement('span');
+      span.className=cls;
+      span.textContent=text;
+      button.append(span);
+    }
+    button.onclick=()=>{selected=i;render();$('shots').children[i].focus({preventScroll:true});};
+    container.append(button);
+  });
+  $('progress').textContent='已选 '+accepted+' / 6';
+}
+function preview(id,url){
+  const el=$(id);
+  el.hidden=!url;
+  el.previousElementSibling.hidden=!!url;
+  if(url) el.src=url;
+  else el.removeAttribute('src');
+}
+function render(){
+  const o=settings(), k=key(o), shot=Portrait.describe(d,o);
+  renderList();
+  $('attach').textContent=o.follow?'生图时第 1 张附本人原照，第 2 张附已认可的定妆照。':'生图时只附本人原照。原照特征由你指定，“自动”使用通用提示词。';
+  $('label').textContent=o.film.id+(selected+1)+'　/　'+o.film.title+'　·　'+(o.light||o.mode);
+  $('title').textContent=shot.动作;
+  $('cue').textContent=shot.反应+'。';
+  $('lens').textContent=shot.机位+'。';
+  $('setting').textContent=shot.设定+'。';
+  $('state').value=picks.get(k)||states[0];
+  $('issue').value=repairs.get(k)||'';
+  $('prompt').value=content(o);
+  $('edit').textContent=(drafts.has(draftKey(o))||drafts.has(draftKey(o,'')))?'本页已修改':'';
+  $('afterlabel').textContent=o.film.id+(selected+1)+' 成片';
+  preview('before',sourceUrl);
+  preview('after',photos.get(k));
+  $('guide').textContent=($('issue').value?'按本镜问题从原照重拍。':'')+
+    '整组复制包含当前设定下各镜的手改与返修文字。切换选项会保留本页草稿，切回可见。';
+}
+function chooseFilm(){
+  const studio=$('film').value==='K';
+  options('light',studio?Object.keys(d.lights).map(x=>[x,x]):[['','跟随场景']]);
+  $('light').disabled=!studio;
+  $('mode').value=studio?'私人写真':'电影剧照';
+  selected=2;
+  render();
+}
+$('film').onchange=chooseFilm;
+for(const id of ['light','mode','ratio','ref','follow']) $(id).onchange=render;
+$('state').onchange=()=>{
+  const k=key(settings());
+  picks.set(k,$('state').value);
+  if($('state').value==='已选') repairs.delete(k);
+  save();render();
+};
+$('issue').onchange=()=>{
+  const k=key(settings());
+  if($('issue').value){
+    repairs.set(k,$('issue').value);
+    picks.set(k,'待修');save();
+  } else repairs.delete(k);
+  render();
+};
+$('prompt').oninput=()=>{
+  drafts.set(draftKey(settings()),$('prompt').value);
+  $('edit').textContent='本页已修改';
+};
+$('restore').onclick=()=>{
+  const o=settings();
+  drafts.delete(draftKey(o));drafts.delete(draftKey(o,''));render();
+};
+async function copy(text){
+  if(!text.trim()) return notify('提示词为空，请恢复原文或填写内容。');
+  try {await navigator.clipboard.writeText(text);notify('已复制提示词');}
+  catch {
+    $('manual').value=text;
+    if(typeof $('fallback').showModal==='function'){
+      $('fallback').showModal();$('manual').focus();$('manual').select();
+    } else window.prompt('请手动复制',text);
+  }
+}
+$('close').onclick=()=>$('fallback').close();
+$('copy').onclick=()=>copy(content(settings()));
+$('batch').onclick=()=>{
+  const film=settings().film;
+  const all=film.shots.map((_,i)=>content(settings(i)));
+  const empty=all.findIndex(t=>!t.trim());
+  if(empty!==-1) return notify(film.id+(empty+1)+' 提示词为空，请先补齐。');
+  return copy('按编号逐镜独立出图，不合成拼贴，不把编号写入照片。每张都使用同一份原始参考。\n\n'+
+    all.map((text,i)=>film.id+(i+1)+'\n'+text).join('\n\n'));
+};
+function clearPhotos(){
+  if(sourceUrl) URL.revokeObjectURL(sourceUrl);
+  sourceUrl='';
+  for(const url of photos.values()) URL.revokeObjectURL(url);
+  photos.clear();
+}
+const pending=new Map();
+function pickFile(id){
+  const input=$(id),file=input.files[0];
+  if(!file) return;
+  input.value='';
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)) return notify('请选择 JPG、PNG 或 WebP 照片。');
+  const k=key(settings()), slot=id==='source'?'source':k;
+  const url=URL.createObjectURL(file), img=new Image();
+  pending.set(slot,url);
+  img.onerror=()=>{URL.revokeObjectURL(url);if(pending.get(slot)===url){pending.delete(slot);notify('无法读取这张照片。');}};
+  img.onload=()=>{
+    if(pending.get(slot)!==url) return URL.revokeObjectURL(url);
+    pending.delete(slot);
+    if(id==='source'){
+      if(sourceUrl){
+        if(photos.size && !confirm('替换原照会清除当前页全部成片预览。继续吗？')) return URL.revokeObjectURL(url);
+        clearPhotos();pending.clear();
+      }
+      sourceUrl=url;
+    } else {
+      if(photos.has(k)) URL.revokeObjectURL(photos.get(k));
+      photos.set(k,url);
+      picks.set(k,'待选');save();
+    }
+    render();
+  };
+  img.src=url;
+}
+for(const id of ['source','result']) $(id).onchange=()=>pickFile(id);
+$('clear').onclick=()=>{pending.clear();clearPhotos();render();notify('已清除本页照片。');};
+$('reset').onclick=()=>{
+  if(!confirm('清空所有主题的选片记录？照片和提示词草稿不受影响。')) return;
+  picks.clear();save();render();
+};
+chooseFilm();
+</script>
+</body>
+</html>

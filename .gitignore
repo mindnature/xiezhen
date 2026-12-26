@@ -1,6 +1,8 @@
+# Public skill only. Portraits, exports and working files stay untracked.
 *
 !/.gitignore
 !/README.md
 !/SKILL.md
-!/studio.py
 !/studio.html
+!/studio.mjs
+!/studio.test.mjs
