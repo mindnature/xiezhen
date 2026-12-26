@@ -1,0 +1,80 @@
+import {execute,parse,validate} from './batch.mjs';
+import {readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import assert from 'node:assert/strict';
+
+const root=mkdtempSync(join(tmpdir(),'siran-'));
+const src=join(root,'ref.png'),look=join(root,'look.jpg'),out=join(root,'photos');
+const png='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+const ok=()=>Response.json({data:[{b64_json:png}]});
+const fail=code=>new Response('',{status:code});
+const flags=['--series','P04','--shots','all','--level','L3','--ref','露齿笑'];
+const run=['--run','--input',src,'--out',out];
+const logs=[],queue=[];
+let sent=0;
+const opts={
+  log:s=>logs.push(s),apiKey:'test-only',wait:async()=>{},
+  transport:async(url,options)=>{
+    sent++;
+    assert.equal(url,'https://api.openai.com/v1/images/edits');
+    assert.equal(options.redirect,'error');
+    const images=options.body.getAll('image[]');
+    assert.equal(images[0].name,'ref1.png');
+    assert.equal(options.body.get('size'),'1152x1536');
+    assert.equal(images.length,options.body.get('prompt').includes('第 2 张定妆样片')?2:1);
+    if(images.length===2)assert.equal(images[1].name,'ref2.jpeg');
+    const r=queue.shift();
+    if(r instanceof Error)throw r;
+    return r||ok();
+  }
+};
+try {
+  writeFileSync(src,Buffer.from(png,'base64'));
+  writeFileSync(look,Buffer.from('ffd8ffe01000ffd9','hex'));
+  const planFile=join(root,'list.json');
+  const all=[...flags,...run];
+  await execute([...flags,'--save-plan',planFile],opts);
+  assert.equal(sent,0);
+  const plan=JSON.parse(readFileSync(planFile,'utf8'));
+  assert.equal(plan.shots.length,8);
+  assert.throws(()=>validate({...plan,shots:[{id:'../other',prompt:'a'}]}));
+  assert.throws(()=>parse(['--series','K','--shots','7']));
+  assert.throws(()=>parse(['--series','P04','--shots','1,1']));
+  await assert.rejects(execute([...all],{...opts,apiKey:''}),/OPENAI_API_KEY/);
+  await assert.rejects(execute(['--plan',planFile,'--look',look,...run],opts),/双图/);
+  queue.push(fail(429),ok(),fail(503),fail(503));
+  const first=await execute([...all,'--retries','1'],opts);
+  assert.deepEqual(first.written,['P04-1-v01.png']);
+  assert.equal(first.calls,4);
+  assert.deepEqual(first.failed,['P04-2']);
+  assert.equal(first.remaining.length,6);
+  const second=await execute(['--plan',planFile,...run,'--max-calls','2'],opts);
+  assert.equal(second.calls,2);
+  assert.equal(second.remaining.length,5);
+  assert.deepEqual(second.skipped,['P04-1']);
+  const third=await execute(all,opts);
+  assert.equal(third.calls,5);assert.equal(third.skipped.length,3);
+  assert.equal((await execute(all,opts)).calls,0);
+  const retake=await execute([...all,'--retake','P04-3','--issue','眼神空洞'],opts);
+  assert.deepEqual(retake.written,['P04-3-v02.png']);
+  assert.equal(readFileSync(join(out,'P04-3-v01.png'),'base64'),png);
+  const dual=await execute([...all,'--look',look,'--only','P04-5'],opts);
+  assert.deepEqual(dual.written,['P04-5-v02.png']);
+  const contact=readFileSync(join(out,'index.html'),'utf8');
+  assert.match(contact,/P04-5-v02/);
+  assert(!contact.includes('test-only'));
+  const interrupted=[...all,'--only','P04-7','--ratio','9:16'];
+  const bad={...opts,transport:async()=>{throw Error('interrupted');}};
+  await assert.rejects(execute(interrupted,bad),/结果不明/);
+  await assert.rejects(execute(interrupted,bad),/上次结果不明/);
+  assert.equal((await execute([...interrupted,'--retry-unknown'],{...opts,transport:async()=>ok()})).calls,1);
+  await assert.rejects(execute([...all,'--only','P04-1','--note','新镜'],{...opts,transport:async()=>Response.json({data:[]})}),/结果不明/);
+  writeFileSync(join(out,'P04-1-v01.png'),'corrupt');
+  assert.equal((await execute(all,opts)).calls,1);
+  await assert.rejects(execute([...flags,'--run','--input',look,'--out',out],opts),/原照已改变/);
+  assert(!logs.join('').includes('test-only'));
+  assert(!readdirSync(out).includes('.siran-lock'));
+  assert(!readFileSync(join(out,'manifest.json'),'utf8').includes('test-only'));
+  console.log('OK · offline batch test: validation, dry run, 429/503, cap, resume, retake, dual input, interrupted/invalid response, integrity and isolation.');
+}finally{rmSync(root,{recursive:true,force:true});}

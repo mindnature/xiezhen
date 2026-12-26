@@ -6,3 +6,7 @@
 !/studio.html
 !/studio.mjs
 !/studio.test.mjs
+!/batch.mjs
+!/batch.test.mjs
+!/catalog.mjs
+!/portrait.mjs

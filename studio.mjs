@@ -1,81 +1,50 @@
-// Node 18+ maintainer utility. The offline page has no runtime dependencies.
+// Generate and verify the single offline file. No API calls.
 import {readFileSync, writeFileSync} from 'node:fs';
-import {runInNewContext, Script} from 'node:vm';
+import {Script} from 'node:vm';
 import assert from 'node:assert/strict';
+import {data,preset} from './catalog.mjs';
+import {Portrait} from './portrait.mjs';
 
-const read = path => readFileSync(new URL(path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
-const spec = read('SKILL.md');
-const page = read('studio.html');
-function section(name) {
-  const found = spec.split('## '+name+'\n');
-  assert.equal(found.length,2,'Missing or duplicate '+name);
-  return found[1].split('\n## ')[0].trim();
-}
-function fields(line,n) {
-  const parts=line.split('｜').map(x=>x.trim());
-  assert(parts.length===n && parts.every(Boolean),line);
-  return parts;
-}
-function table(key,n) {
-  const entries=section(key).split('\n').map(line=>fields(line,2));
-  const obj=Object.fromEntries(entries);
-  assert.equal(entries.length,n,key);
-  assert.equal(Object.keys(obj).length,n,key);
-  return obj;
-}
-const films=section('分镜').split(/\n\s*\n/).slice(1).map(block=>{
-  const [head,...lines]=block.split('\n');
-  const [id,title,setting]=fields(head,3);
-  assert.match(id,/^[A-Z]$/);
-  assert.equal(lines.length,6,id);
-  const shots=lines.map((line,i)=>{
-    const [n,action,cue]=fields(line,3);
-    assert.equal(n,String(i+1),line);
-    return {action,cue};
-  });
-  return {id,title,setting,shots};
-});
-assert.equal(films.map(f=>f.id).sort().join(''),'ABCDEFGHIJK');
-assert.equal(new Set(films.flatMap(f=>f.shots.map(s=>s.cue))).size,66);
-const data={template:section('母版'),modes:table('模式',5),references:table('参考处理',4),
-  lights:table('K 组布光',3),repairs:table('返修',7),continuity:table('续拍',1)['原照加样片'],
-  story:table('故事机位',6),studio:table('K 组机位',6),films};
-const marker=/<script type="application\/json" id="catalog">[\s\S]*?<\/script>/;
-assert(marker.test(page));
-const bundled=page.replace(marker,()=>'<script type="application/json" id="catalog">'+
-  JSON.stringify(data).replaceAll('<','\\u003c')+'</script>');
-const engine=bundled.split('<script id="engine">')[1].split('</script>')[0];
+const read = path=>readFileSync(new URL(path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const page=read('studio.html');
+const code=read('portrait.mjs').replace('export const Portrait','const Portrait');
+const bundled=page.replace(/<script type="application\/json" id="catalog">[\s\S]*?<\/script>/,
+  ()=>'<script type="application/json" id="catalog">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>')
+  .replace(/<script id="engine">[\s\S]*?<\/script>/,()=>'<script id="engine">\n'+code+'</script>');
 const ui=bundled.split('<script id="interface">')[1].split('</script>')[0];
 new Script(ui);
-const lib=runInNewContext(engine+'\nPortrait',{});
-const cases=new Set();
-let checks=0;
-for(const film of films) {
-  for(const light of film.id==='K'?Object.keys(data.lights):['']) {
+assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\b/.test(ui));
+for(const [,id] of ui.matchAll(/\$\('([a-zA-Z]+)'\)/g))assert(bundled.includes('id="'+id+'"'),id);
+const ids=new Set();
+let count=0;
+for(const f of data.films){
+  for(const [i,shot] of f.shots.entries()){
+    const id=Portrait.id(f,i);
+    assert(!ids.has(id));ids.add(id);
+    const o={...preset(f.id),i};
+    const p=Portrait.compose(data,o);
+    for (const [k,dict] of [['tune',data.tuning],['style',data.styles],['issue',data.repairs]]){
+      for(const [option,value] of Object.entries(dict))assert(Portrait.compose(data,{...o,[k]:option}).includes(value));
+    }
+    assert.equal(Portrait.compose(data,{...o,follow:true}),p+data.continuity+'。');
+    for(const light of f.id==='K'?Object.keys(data.lights):[''])
     for(const mode of Object.keys(data.modes)) for(const ref of Object.keys(data.references))
-    for(const ratio of lib.ratios) for(let i=0;i<6;i++){
-      const options={film,light,mode,ref,ratio,i};
-      const p=lib.compose(data,options);
-      assert(!/[{}]|undefined|null|按所选布光/.test(p),p);
-      for(const part of [film.shots[i].action,film.shots[i].cue,ratio,data.modes[mode],data.references[ref],
-        light?data.lights[light]:film.setting,(light?data.studio:data.story)[i+1]])
-        assert(p.includes(part),p);
-      assert(!p.includes(data.continuity));
-      cases.add(p);
-      assert.equal(lib.compose(data,{...options,follow:true}),p+data.continuity+'。');
-      for(const issue of Object.keys(data.repairs)) {
-        const fix=lib.compose(data,{...options,issue});
-        assert.equal(fix,p+data.repairs[issue]+'。');
-        checks++;
-      }
+    for(const ratio of Portrait.ratios) for(const level of Object.keys(data.levels)){
+      const prompt=Portrait.compose(data,{...o,light,mode,ref,ratio,level});
+      assert(!/[{}]|undefined|null|按所选布光/.test(prompt),id);
+      for(const part of [shot.action,shot.cue,ratio,data.modes[mode],data.references[ref],
+        light?data.lights[light]:f.setting,shot.lens||(light?data.studio:data.story)[i+1],data.levels[level]])
+        assert(prompt.includes(part),id+' missing '+part);
+      count++;
     }
   }
 }
-assert.equal(cases.size,6240);
-assert(!spec.includes('视线略过镜头'));
-assert(!spec.includes('表情克制'));
-assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon)\b/.test(ui));
-for(const [,id] of ui.matchAll(/\$\('([a-zA-Z]+)'\)/g)) assert(bundled.includes('id="'+id+'"'),id);
+assert.equal(ids.size,210);
+assert.equal(count,71040);
+assert.equal(Portrait.score([4,5,5,4,5,5]).total,92);
+assert.equal(Portrait.score([2,5,5,5,5,5]).blocked,true);
+assert.equal(Portrait.score([5,5,5,5,5,5],true).blocked,true);
+assert.equal(Portrait.score([0,5,5,5,5,5]),null);
 if(process.argv.includes('--sync')) writeFileSync(new URL('studio.html',import.meta.url),bundled);
-else assert(bundled===page,'Run node studio.mjs --sync to refresh the offline catalog');
-console.log('OK · '+cases.size+' prompts, '+cases.size+' two-image variants, '+checks+' repair checks.');
+else assert(bundled===page,'Run node studio.mjs --sync to refresh the offline page');
+console.log('OK · '+ids.size+' shots, '+count+' prompt combinations (no generation).');
