@@ -10,3 +10,7 @@
 !/batch.test.mjs
 !/catalog.mjs
 !/portrait.mjs
+
+!/edits.mjs
+!/edits.test.mjs
+!/audit.test.mjs

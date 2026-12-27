@@ -39,6 +39,52 @@ for(const f of data.films){
     }
   }
 }
+// Check both the regular and child script for every event, including old photographs.
+let instants=0;
+const variants=new Set(),children=new Set();
+for(const film of data.films){
+  assert(film.shots.some(s=>s.first),film.id+' needs a visible-face candidate');
+  for(const [i,shot] of film.shots.entries()){
+    variants.add(shot.before);variants.add(shot.after);
+    children.add(shot.child.cue);
+    const id=Portrait.id(film,i);
+    for(const profile of Object.keys(data.profiles)){
+      const o={...preset(film.id,{profile}),i};
+      const child=profile.startsWith('童年'),scene=child?shot.child:shot;
+      const sequence=[scene.before,scene.cue,scene.after];
+      assert.equal(new Set(sequence).size,3,id);
+      for(const [j,moment] of ['之前','当下','之后'].entries()){
+        const instant={...o,moment},desc=Portrait.describe(data,instant);
+        const p=Portrait.compose(data,instant);
+        assert.equal(desc.反应,sequence[j],id);
+        assert(p.includes(desc.反应)&&p.includes(scene.action),id);
+        assert(!/[{}]|undefined|null|按所选布光/.test(p),id);
+        if(child){
+          assert(p.includes(scene.setting||film.childSetting)&&!p.includes(shot.cue),id);
+          assert(!/成年人坐姿|校友重返|晚礼服|香槟杯|烈酒|高跟鞋/.test(p),id);
+        }
+        if(profile==='老照片'||profile==='童年旧照'){
+          assert(p.includes('以原照的拍摄距离'),id);
+          assert(!/退后再构图|抛开原自拍/.test(Portrait.compose(data,{...instant,ref:'直视镜头',tune:'近距离自拍'})),id);
+        }
+        instants++;
+      }
+    }
+  }
+}
+assert.equal(instants,2520);
+assert.equal(children.size,210);
+assert.equal(variants.size,420);
+for(const i of [1,2]){
+  const tilt=Portrait.compose(data,{...preset('R',{ref:'直视镜头'}),i,reaction:'低头看袖上的雨点'});
+  assert(!/不转动头部|留住原来头部|头还没转/.test(tilt));
+  assert(tilt.includes('头顶留白')&&tilt.includes('低头看袖上的雨点'));
+  const directions=Object.keys(data.references).map(ref=>
+    Portrait.compose(data,{...preset('R',{ref}),i,reaction:'低头看袖上的雨点'}));
+  assert.equal(new Set(directions).size,4);
+  assert(directions.every(line=>!line.includes('头部不动')));
+}
+console.log('OK · '+instants+' moment/profile variants, '+children.size+' distinct child reactions, '+variants.size+' additional regular cues.');
 let trials=0;
 for(const profile of Object.keys(data.profiles))for(const ratio of Portrait.ratios)for(const i of [0,1,2]){
   const o={...preset('R',{profile,ratio,level:'L3'}),i};
